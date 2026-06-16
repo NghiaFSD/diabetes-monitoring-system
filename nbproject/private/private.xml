@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/servlet/PatientPageServlet.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/dao/UserDAO.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/servlet/AuthServlet.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/dao/MedicalRecordDAO.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/servlet/MedicalHistoryServlet.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/model/ChatMessage.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/filter/AuthenticationFilter.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/servlet/AIConversationServlet.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/servlet/GetAIChatServlet.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/model/PatientRecord.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/filter/PatientAuthorizationFilter.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/servlet/GetDiagnosisServlet.java</file>
+        </group>
+    </open-files>
+</project-private>

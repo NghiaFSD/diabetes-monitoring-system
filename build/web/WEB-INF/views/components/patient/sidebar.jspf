@@ -1,0 +1,53 @@
+<aside class="sidebar-modern">
+    <div class="sidebar-header">
+        <a href="${pageContext.request.contextPath}/patient/dashboard" class="brand-dashboard">
+            <div class="brand-icon-dash">
+                <i class="bi bi-heart-pulse-fill"></i>
+            </div>
+            <span class="brand-text">DiabetesCare</span>
+        </a>
+    </div>
+
+    <div class="user-profile" onclick="window.location.href='${pageContext.request.contextPath}/patient/profile'" role="button" tabindex="0">
+        <div class="user-avatar">${sessionScope.currentUser.fullName.charAt(0)}</div>
+        <div class="user-info">
+            <h6>${sessionScope.currentUser.fullName}</h6>
+            <small>${sessionScope.currentUser.email}</small>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="${pageContext.request.contextPath}/patient/dashboard"
+           class="nav-item-dash${activePatientPage eq 'dashboard' ? ' active' : ''}">
+            <i class="bi bi-grid-1x2"></i>
+            <span class="nav-text">T&#7893;ng quan</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/patient/health-records/new"
+           class="nav-item-dash${activePatientPage eq 'new-record' ? ' active' : ''}">
+            <i class="bi bi-clipboard-plus"></i>
+            <span class="nav-text">N&#7897;p h&#7891; s&#417; s&#7913;c kh&#7887;e</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/patient/health-records"
+           class="nav-item-dash${activePatientPage eq 'records' ? ' active' : ''}">
+            <i class="bi bi-file-medical"></i>
+            <span class="nav-text">L&#7883;ch s&#7917; h&#7891; s&#417;</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/patient/ai-chat"
+           class="nav-item-dash${activePatientPage eq 'ai-chat' ? ' active' : ''}">
+            <i class="bi bi-chat-dots"></i>
+            <span class="nav-text" data-i18n="aiChat">Chat AI</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/patient/profile"
+           class="nav-item-dash${activePatientPage eq 'profile' ? ' active' : ''}">
+            <i class="bi bi-person"></i>
+            <span class="nav-text">Th&#244;ng tin c&#225; nh&#226;n</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <a href="${pageContext.request.contextPath}/login.jsp" class="btn-logout">
+            <i class="bi bi-box-arrow-left"></i>
+            <span class="nav-text" data-i18n="logout">Logout</span>
+        </a>
+    </div>
+</aside>
