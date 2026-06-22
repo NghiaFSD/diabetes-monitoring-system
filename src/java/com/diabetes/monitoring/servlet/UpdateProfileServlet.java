@@ -149,7 +149,7 @@ public class UpdateProfileServlet extends HttpServlet {
         System.out.println("[UpdateProfileServlet] Saving profile for accountId=" + accountId);
 
         String patientSql = "UPDATE Patient SET full_name=?, email=?, phone=?, gender=?, date_of_birth=?, address=? WHERE account_id=?";
-        String accountSql = "UPDATE Account SET full_name=?, email=? WHERE account_id=? AND role='patient'";
+        String accountSql = "UPDATE Account SET full_name=?, email=? WHERE account_id=? AND role='Patient'";
         Connection conn = null;
         try {
             conn = DatabaseConnection.getConnection();

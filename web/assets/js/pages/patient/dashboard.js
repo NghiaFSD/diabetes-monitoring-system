@@ -1,17 +1,11 @@
 (async function () {
     const container = document.getElementById("latestRecord");
-
-    function text(value, fallback = "Chưa có") {
-        return value && value !== "null" ? value : fallback;
-    }
-
     try {
-        const data = await ApiClient.get("/medical-history");
-        const record = data.records && data.records[0];
+        const data = await ApiClient.get("/patient/api/history");
+        const visit = data.visits?.[0];
         container.replaceChildren();
-
-        if (!record) {
-            container.textContent = "Bạn chưa có hồ sơ sức khỏe nào.";
+        if (!visit) {
+            container.textContent = "Bạn chưa có lịch sử khám.";
             return;
         }
 
@@ -19,23 +13,22 @@
         item.className = "record-item";
         const info = document.createElement("div");
         const title = document.createElement("h3");
-        title.textContent = `Hồ sơ #${record.healthRecordId}`;
-        const date = document.createElement("p");
-        date.textContent = `Ngày gửi: ${text(record.createdAt)}`;
-        const summary = document.createElement("p");
-        summary.textContent = `HbA1c: ${text(record.hba1c)} | BMI: ${text(record.bmi)} | Triệu chứng: ${text(record.symptoms)}`;
+        title.textContent = `Lần khám #${visit.appointmentId}`;
+        const doctor = document.createElement("p");
+        doctor.textContent = `${visit.doctorName} - ${visit.department || "Chưa cập nhật chuyên khoa"}`;
+        const time = document.createElement("p");
+        time.textContent = `Thời gian: ${visit.appointmentTime.replace("T", " ")}`;
         const status = document.createElement("span");
-        const statusMeta = PatientHealthRecordStatus.get(record.status);
-        status.className = `status-pill ${statusMeta.className}`;
-        status.textContent = statusMeta.label;
+        status.className = `status-pill ${visit.resultVisible ? "completed" : "waiting"}`;
+        status.textContent = visit.resultVisible ? "Đã có kết quả" : "Đang xử lý";
         const link = document.createElement("a");
         link.className = "btn-page-secondary";
-        link.href = ApiClient.buildUrl(`/patient/health-records/detail?id=${record.healthRecordId}`);
+        link.href = ApiClient.buildUrl(`/patient/history/detail?id=${visit.appointmentId}`);
         link.textContent = "Xem chi tiết";
-        info.append(title, date, summary, status);
+        info.append(title, doctor, time, status);
         item.append(info, link);
         container.append(item);
     } catch (error) {
-        container.textContent = `Không thể tải hồ sơ gần nhất: ${error.message}`;
+        container.textContent = `Không thể tải lần khám gần nhất: ${error.message}`;
     }
 })();

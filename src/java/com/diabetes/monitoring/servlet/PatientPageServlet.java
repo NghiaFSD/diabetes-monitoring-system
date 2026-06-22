@@ -23,7 +23,7 @@ public class PatientPageServlet extends HttpServlet {
             return;
         }
 
-        if (!"patient".equals(currentUser.getRole())) {
+        if (!"Patient".equalsIgnoreCase(currentUser.getRole())) {
             response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
@@ -44,14 +44,26 @@ public class PatientPageServlet extends HttpServlet {
         if ("/patient/ai-chat".equals(servletPath)) {
             return "ai-chat.jsp";
         }
-        if ("/patient/health-records/new".equals(servletPath)) {
-            return "health-record-form.jsp";
+        if ("/patient/appointments/new".equals(servletPath)) {
+            return "appointment-booking.jsp";
         }
-        if ("/patient/health-records".equals(servletPath)) {
-            return "health-record-list.jsp";
+        if ("/patient/appointments".equals(servletPath)) {
+            return "appointment-list.jsp";
         }
-        if ("/patient/health-records/detail".equals(servletPath)) {
-            return "health-record-detail.jsp";
+        if ("/patient/appointments/detail".equals(servletPath)) {
+            return "appointment-detail.jsp";
+        }
+        if ("/patient/invoices".equals(servletPath)) {
+            return "invoice-list.jsp";
+        }
+        if ("/patient/invoices/detail".equals(servletPath)) {
+            return "invoice-detail.jsp";
+        }
+        if ("/patient/history".equals(servletPath)) {
+            return "visit-history.jsp";
+        }
+        if ("/patient/history/detail".equals(servletPath)) {
+            return "visit-detail.jsp";
         }
         if ("/patient/profile".equals(servletPath)) {
             return "profile.jsp";

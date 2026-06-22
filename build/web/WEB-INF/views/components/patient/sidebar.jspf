@@ -22,15 +22,25 @@
             <i class="bi bi-grid-1x2"></i>
             <span class="nav-text">T&#7893;ng quan</span>
         </a>
-        <a href="${pageContext.request.contextPath}/patient/health-records/new"
-           class="nav-item-dash${activePatientPage eq 'new-record' ? ' active' : ''}">
-            <i class="bi bi-clipboard-plus"></i>
-            <span class="nav-text">N&#7897;p h&#7891; s&#417; s&#7913;c kh&#7887;e</span>
+        <a href="${pageContext.request.contextPath}/patient/appointments/new"
+           class="nav-item-dash${activePatientPage eq 'book-appointment' ? ' active' : ''}">
+            <i class="bi bi-calendar-plus"></i>
+            <span class="nav-text">&#272;&#7863;t l&#7883;ch kh&#225;m</span>
         </a>
-        <a href="${pageContext.request.contextPath}/patient/health-records"
-           class="nav-item-dash${activePatientPage eq 'records' ? ' active' : ''}">
+        <a href="${pageContext.request.contextPath}/patient/appointments"
+           class="nav-item-dash${activePatientPage eq 'appointments' ? ' active' : ''}">
+            <i class="bi bi-calendar-check"></i>
+            <span class="nav-text">L&#7883;ch h&#7865;n c&#7911;a t&#244;i</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/patient/invoices"
+           class="nav-item-dash${activePatientPage eq 'invoices' ? ' active' : ''}">
+            <i class="bi bi-receipt"></i>
+            <span class="nav-text">H&#243;a &#273;&#417;n</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/patient/history"
+           class="nav-item-dash${activePatientPage eq 'history' ? ' active' : ''}">
             <i class="bi bi-file-medical"></i>
-            <span class="nav-text">L&#7883;ch s&#7917; h&#7891; s&#417;</span>
+            <span class="nav-text">L&#7883;ch s&#7917; kh&#225;m</span>
         </a>
         <a href="${pageContext.request.contextPath}/patient/ai-chat"
            class="nav-item-dash${activePatientPage eq 'ai-chat' ? ' active' : ''}">

@@ -26,7 +26,7 @@ public class PatientAuthorizationFilter implements Filter {
             return;
         }
 
-        if (!"patient".equals(currentUser.getRole())) {
+        if (!"Patient".equalsIgnoreCase(currentUser.getRole())) {
             if (isPageRequest(httpRequest)) {
                 httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN);
             } else {
@@ -40,7 +40,7 @@ public class PatientAuthorizationFilter implements Filter {
 
     private boolean isPageRequest(HttpServletRequest request) {
         String path = request.getRequestURI().substring(request.getContextPath().length());
-        return path.startsWith("/patient/");
+        return path.startsWith("/patient/") && !path.startsWith("/patient/api/");
     }
 
     private void writeJsonError(HttpServletResponse response, int status, String message) throws IOException {

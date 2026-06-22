@@ -25,26 +25,33 @@
                 <h1>Xin chào, ${sessionScope.currentUser.fullName}</h1>
                 <p>Theo dõi hồ sơ sức khỏe và các bước cần thực hiện.</p>
             </div>
-            <a class="btn-page-primary" href="${pageContext.request.contextPath}/patient/health-records/new">
-                <i class="bi bi-plus-circle"></i> Nộp hồ sơ mới
-            </a>
         </header>
 
         <section class="shortcut-grid">
-            <a class="shortcut-card" href="${pageContext.request.contextPath}/patient/health-records/new">
-                <i class="bi bi-clipboard-plus"></i>
-                <strong>Nộp hồ sơ sức khỏe</strong>
-                <span>Nhập chỉ số và triệu chứng mới.</span>
+            <a class="shortcut-card" href="${pageContext.request.contextPath}/patient/appointments/new">
+                <i class="bi bi-calendar-plus"></i>
+                <strong>Đặt lịch khám</strong>
+                <span>Tìm bác sĩ có lịch trống và chọn giờ khám phù hợp.</span>
             </a>
-            <a class="shortcut-card" href="${pageContext.request.contextPath}/patient/health-records">
+            <a class="shortcut-card" href="${pageContext.request.contextPath}/patient/appointments">
+                <i class="bi bi-calendar-check"></i>
+                <strong>Lịch hẹn của tôi</strong>
+                <span>Theo dõi thời gian, số thứ tự và trạng thái khám.</span>
+            </a>
+            <a class="shortcut-card" href="${pageContext.request.contextPath}/patient/invoices">
+                <i class="bi bi-receipt"></i>
+                <strong>Hóa đơn</strong>
+                <span>Xem chi phí và trạng thái xác nhận thanh toán.</span>
+            </a>
+            <a class="shortcut-card" href="${pageContext.request.contextPath}/patient/history">
                 <i class="bi bi-file-medical"></i>
-                <strong>Lịch sử hồ sơ</strong>
-                <span>Xem trạng thái và kết quả xử lý.</span>
+                <strong>Lịch sử khám</strong>
+                <span>Xem các lần khám và kết quả được bác sĩ công bố.</span>
             </a>
             <a class="shortcut-card" href="${pageContext.request.contextPath}/patient/ai-chat">
                 <i class="bi bi-robot"></i>
                 <strong>Chat với AI</strong>
-                <span>Trao đổi và tạo hồ sơ từ cuộc trò chuyện.</span>
+                <span>Trao đổi thông tin sức khỏe để hỗ trợ quá trình khám.</span>
             </a>
             <a class="shortcut-card" href="${pageContext.request.contextPath}/patient/profile">
                 <i class="bi bi-person-gear"></i>
@@ -56,18 +63,17 @@
         <section class="page-card">
             <div class="page-card__header">
                 <div>
-                    <h2>Hồ sơ gần nhất</h2>
-                    <p>Dữ liệu mới nhất đã gửi cho hệ thống.</p>
+                    <h2>Lần khám gần nhất</h2>
+                    <p>Thông tin khám và trạng thái công bố kết quả mới nhất.</p>
                 </div>
-                <a href="${pageContext.request.contextPath}/patient/health-records">Xem tất cả</a>
+                <a href="${pageContext.request.contextPath}/patient/history">Xem tất cả</a>
             </div>
-            <div id="latestRecord" class="loading-state">Đang tải hồ sơ gần nhất...</div>
+            <div id="latestRecord" class="loading-state">Đang tải lần khám gần nhất...</div>
         </section>
     </main>
 
     <script src="${pageContext.request.contextPath}/assets/js/core/app-config.js"></script>
     <script src="${pageContext.request.contextPath}/assets/js/core/api-client.js"></script>
-    <script src="${pageContext.request.contextPath}/assets/js/pages/patient/health-record-status.js"></script>
     <script src="${pageContext.request.contextPath}/assets/js/pages/patient/dashboard.js"></script>
 </body>
 </html>

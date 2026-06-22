@@ -18,7 +18,7 @@ public class UserDAO {
      * Returns error message or null if success
      */
     public String registerUser(User user) {
-        String sqlAccount = "INSERT INTO Account (full_name, password_hash, email, role, status) VALUES (?, ?, ?, 'patient', 'active')";
+        String sqlAccount = "INSERT INTO Account (full_name, password_hash, email, role, status) VALUES (?, ?, ?, 'Patient', 'Active')";
         String sqlPatient = "INSERT INTO Patient (full_name, date_of_birth, gender, phone, email, address, account_id) VALUES (?, ?, ?, ?, ?, ?, ?)";
         
         Connection connection = null;
@@ -110,7 +110,8 @@ public class UserDAO {
      */
     public User validateLogin(String email, String password, String role) {
         // Step 1: Check Account table
-        String sqlAccount = "SELECT account_id, full_name, email, role, password_hash, status FROM Account WHERE email = ? AND role = ?";
+        String sqlAccount = "SELECT account_id, full_name, email, role, password_hash, status "
+                + "FROM Account WHERE LOWER(email) = LOWER(?) AND LOWER(role) = LOWER(?)";
         
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sqlAccount)) {
@@ -123,7 +124,7 @@ public class UserDAO {
                     String status = rs.getString("status");
                     
                     // Check if account is active (allow NULL as active for existing accounts)
-                    if (status != null && !"active".equals(status)) {
+                    if (status != null && !"Active".equalsIgnoreCase(status)) {
                         return null; // Account locked or banned
                     }
                     
@@ -139,11 +140,11 @@ public class UserDAO {
                         user.setRole(userRole);
                         
                         // For patients, fetch additional info from Patient table
-                        if ("patient".equals(role)) {
+                        if ("Patient".equalsIgnoreCase(userRole)) {
                             loadPatientDetails(connection, user, accountId);
                         }
                         // For doctors, fetch additional info from Doctor table
-                        else if ("doctor".equals(role)) {
+                        else if ("Doctor".equalsIgnoreCase(userRole)) {
                             loadDoctorDetails(connection, user, accountId);
                         }
                         

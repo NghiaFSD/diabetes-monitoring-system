@@ -23,7 +23,7 @@ public class AuthServlet extends HttpServlet {
         if (user != null) {
             HttpSession session = request.getSession();
             session.setAttribute("currentUser", user);
-            if ("patient".equals(role)) {
+            if ("Patient".equalsIgnoreCase(user.getRole())) {
                 response.sendRedirect(request.getContextPath() + "/patient/dashboard");
             } else {
                 response.sendRedirect(request.getContextPath() + "/index.jsp");
