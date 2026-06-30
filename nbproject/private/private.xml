@@ -4,6 +4,13 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/dao/UserDAO.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/web/WEB-INF/views/components/patient/sidebar.jspf</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/admin/scheduling/AdminSchedulingService.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/web/WEB-INF/views/admin/exception-routing.jsp</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/admin/common/AdminRepository.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/admin/AdminServlet.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/dao/MedicalRecordDAO.java</file>
+            <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/dao/DoctorDAO.java</file>
             <file>file:/D:/Ky5/SWP391/SWP_Project%20(1)/src/java/com/diabetes/monitoring/util/DatabaseConnection.java</file>
         </group>
     </open-files>

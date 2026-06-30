@@ -39,6 +39,7 @@
                         <option value="In_Progress">Đang khám</option>
                         <option value="Completed">Đã hoàn thành</option>
                         <option value="Cancelled">Đã hủy</option>
+                        <option value="Absent">Vắng mặt</option>
                     </select>
                 </label>
                 <label>Tìm kiếm

@@ -35,7 +35,9 @@ public class AuthenticationFilter implements Filter {
 
     private boolean isPageRequest(HttpServletRequest request) {
         String path = request.getRequestURI().substring(request.getContextPath().length());
-        return path.startsWith("/patient/") && !path.startsWith("/patient/api/");
+        return (path.startsWith("/patient/") && !path.startsWith("/patient/api/"))
+                || "/admin".equals(path)
+                || path.startsWith("/admin/");
     }
 
     private void writeJsonError(HttpServletResponse response, int status, String message) throws IOException {

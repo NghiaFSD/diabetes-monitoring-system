@@ -29,6 +29,7 @@ public class PatientAppointmentDAO {
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
+            markExpiredWaitingAppointments(connection, accountId);
             statement.setInt(1, accountId);
             try (ResultSet resultSet = statement.executeQuery()) {
                 while (resultSet.next()) {
@@ -46,11 +47,26 @@ public class PatientAppointmentDAO {
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
+            markExpiredWaitingAppointments(connection, accountId);
             statement.setInt(1, appointmentId);
             statement.setInt(2, accountId);
             try (ResultSet resultSet = statement.executeQuery()) {
                 return resultSet.next() ? mapAppointment(resultSet) : null;
             }
+        }
+    }
+
+    private void markExpiredWaitingAppointments(Connection connection, int accountId)
+            throws SQLException {
+        String sql = "UPDATE a SET status = 'Absent' "
+                + "FROM Appointment a "
+                + "INNER JOIN Patient p ON p.patient_id = a.patient_id "
+                + "WHERE p.account_id = ? "
+                + "AND a.status = 'Waiting' "
+                + "AND a.appointment_time < GETDATE()";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, accountId);
+            statement.executeUpdate();
         }
     }
 

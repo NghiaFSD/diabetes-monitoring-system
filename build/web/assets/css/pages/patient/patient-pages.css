@@ -232,6 +232,7 @@ body {
 .status-pill.waiting { background: #fef3c7; color: #92400e; }
 .status-pill.in-progress { background: #dbeafe; color: #1d4ed8; }
 .status-pill.cancelled { background: #fee2e2; color: #991b1b; }
+.status-pill.absent { background: #f1f5f9; color: #475569; }
 
 .metric-grid {
     display: grid;

@@ -676,7 +676,7 @@ ALTER TABLE [dbo].[Appointment]  WITH CHECK ADD  CONSTRAINT [CK_Appointment_Queu
 GO
 ALTER TABLE [dbo].[Appointment] CHECK CONSTRAINT [CK_Appointment_QueueNumber]
 GO
-ALTER TABLE [dbo].[Appointment]  WITH CHECK ADD  CONSTRAINT [CK_Appointment_Status] CHECK  (([status]='Cancelled' OR [status]='Completed' OR [status]='In_Progress' OR [status]='Waiting'))
+ALTER TABLE [dbo].[Appointment]  WITH CHECK ADD  CONSTRAINT [CK_Appointment_Status] CHECK  (([status]='Absent' OR [status]='Cancelled' OR [status]='Completed' OR [status]='In_Progress' OR [status]='Waiting'))
 GO
 ALTER TABLE [dbo].[Appointment] CHECK CONSTRAINT [CK_Appointment_Status]
 GO

@@ -3,7 +3,8 @@
         Waiting: { label: "Chờ khám", className: "waiting" },
         In_Progress: { label: "Đang khám", className: "in-progress" },
         Completed: { label: "Đã hoàn thành", className: "completed" },
-        Cancelled: { label: "Đã hủy", className: "cancelled" }
+        Cancelled: { label: "Đã hủy", className: "cancelled" },
+        Absent: { label: "Vắng mặt", className: "absent" }
     };
 
     window.PatientAppointmentStatus = {
