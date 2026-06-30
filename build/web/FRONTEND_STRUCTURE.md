@@ -30,9 +30,13 @@ web/
 ## Patient routes
 
 - `/patient/dashboard`: summary and shortcuts only.
-- `/patient/health-records/new`: submit a health record.
-- `/patient/health-records`: browse submitted records.
-- `/patient/health-records/detail?id={id}`: view metrics, diagnosis, and related AI chat.
-- `/patient/ai-chat`: start a new AI conversation.
+- `/patient/appointments/new`: filter available doctors by date, session, and name, then book an available slot.
+- `/patient/appointments`: view the patient's appointments.
+- `/patient/appointments/detail?id={id}`: view appointment details and start appointment chat.
+- `/patient/invoices`: view invoices and payment status.
+- `/patient/invoices/detail?id={id}`: view services and submit a payment method.
+- `/patient/history`: browse examination history.
+- `/patient/history/detail?id={appointmentId}`: view released diagnosis and test results.
+- `/patient/ai-chat?appointmentId={id}`: chat in the context of an appointment.
 - `/patient/profile`: update personal information.
 - Dynamic text must use `textContent`; sanitize any content that must be rendered as HTML.

@@ -12,6 +12,8 @@ public class User {
     private String address;
     private String emergencyContact;
     private String bloodType;
+    private String status;
+    private java.sql.Timestamp createdAt;
 
     public User() {
     }
@@ -125,5 +127,21 @@ public class User {
 
     public void setBloodType(String bloodType) {
         this.bloodType = bloodType;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public java.sql.Timestamp getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(java.sql.Timestamp createdAt) {
+        this.createdAt = createdAt;
     }
 }

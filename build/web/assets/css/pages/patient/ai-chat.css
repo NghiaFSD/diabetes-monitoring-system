@@ -119,6 +119,11 @@ body {
     gap: 0.75rem;
 }
 
+.finish-chat-button {
+    width: 100%;
+    margin-top: 0.75rem;
+}
+
 .chat-input {
     flex: 1;
     padding: 0.75rem;
@@ -126,8 +131,7 @@ body {
     border-radius: var(--radius-sm);
 }
 
-.btn-send,
-.btn-submit-health {
+.btn-send {
     padding: 0.75rem 1rem;
     background: var(--color-primary);
     border: 0;
@@ -145,36 +149,19 @@ body {
     font-size: 1rem;
 }
 
-.mini-health-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.65rem;
-}
-
-.mini-health-form label {
-    display: grid;
-    gap: 0.3rem;
+.chat-guidance,
+.chat-warning {
+    margin: 0;
     color: var(--color-muted);
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.6;
 }
 
-.mini-health-form input,
-.mini-health-form textarea {
-    width: 100%;
-    padding: 0.55rem;
-    background: #f8fafc;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-}
-
-.mini-health-form .full-width {
-    grid-column: 1 / -1;
-}
-
-.btn-submit-health {
-    width: 100%;
+.chat-warning {
     margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    color: #92400e;
 }
 
 .typing-indicator {

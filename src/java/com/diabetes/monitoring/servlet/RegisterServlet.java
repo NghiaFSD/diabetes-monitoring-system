@@ -91,7 +91,7 @@ public class RegisterServlet extends HttpServlet {
         }
 
         String hashedPassword = PasswordUtil.hashPassword(password);
-        User user = new User(fullName, email, hashedPassword, "patient", gender, dob, phone, address, null, null);
+        User user = new User(fullName, email, hashedPassword, "Patient", gender, dob, phone, address, null, null);
         String errorMsg = userDAO.registerUser(user);
         if (errorMsg == null) {
             request.getSession().setAttribute("currentUser", user);

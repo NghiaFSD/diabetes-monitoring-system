@@ -19,13 +19,11 @@
     <filter-mapping>
         <filter-name>AuthenticationFilter</filter-name>
         <url-pattern>/patient/*</url-pattern>
+        <url-pattern>/admin</url-pattern>
+        <url-pattern>/admin/*</url-pattern>
         <url-pattern>/ai-chat</url-pattern>
         <url-pattern>/update-profile</url-pattern>
-        <url-pattern>/medical-history</url-pattern>
         <url-pattern>/ai-conversation</url-pattern>
-        <url-pattern>/submit-health-record</url-pattern>
-        <url-pattern>/get-ai-chat</url-pattern>
-        <url-pattern>/get-diagnosis</url-pattern>
     </filter-mapping>
 
     <filter>
@@ -37,11 +35,17 @@
         <url-pattern>/patient/*</url-pattern>
         <url-pattern>/ai-chat</url-pattern>
         <url-pattern>/update-profile</url-pattern>
-        <url-pattern>/medical-history</url-pattern>
         <url-pattern>/ai-conversation</url-pattern>
-        <url-pattern>/submit-health-record</url-pattern>
-        <url-pattern>/get-ai-chat</url-pattern>
-        <url-pattern>/get-diagnosis</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>AdminAuthorizationFilter</filter-name>
+        <filter-class>com.diabetes.monitoring.filter.AdminAuthorizationFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AdminAuthorizationFilter</filter-name>
+        <url-pattern>/admin</url-pattern>
+        <url-pattern>/admin/*</url-pattern>
     </filter-mapping>
 
 
@@ -68,6 +72,24 @@
 
         <url-pattern>/auth</url-pattern>
 
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.diabetes.monitoring.servlet.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminServlet</servlet-name>
+        <servlet-class>com.diabetes.monitoring.admin.AdminServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminServlet</servlet-name>
+        <url-pattern>/admin</url-pattern>
     </servlet-mapping>
 
 
@@ -102,15 +124,31 @@
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>PatientPageServlet</servlet-name>
-        <url-pattern>/patient/health-records/new</url-pattern>
+        <url-pattern>/patient/appointments/new</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>PatientPageServlet</servlet-name>
-        <url-pattern>/patient/health-records</url-pattern>
+        <url-pattern>/patient/appointments</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>PatientPageServlet</servlet-name>
-        <url-pattern>/patient/health-records/detail</url-pattern>
+        <url-pattern>/patient/appointments/detail</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PatientPageServlet</servlet-name>
+        <url-pattern>/patient/invoices</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PatientPageServlet</servlet-name>
+        <url-pattern>/patient/invoices/detail</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PatientPageServlet</servlet-name>
+        <url-pattern>/patient/history</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PatientPageServlet</servlet-name>
+        <url-pattern>/patient/history/detail</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>PatientPageServlet</servlet-name>
@@ -159,24 +197,6 @@
 
     <servlet>
 
-        <servlet-name>MedicalHistoryServlet</servlet-name>
-
-        <servlet-class>com.diabetes.monitoring.servlet.MedicalHistoryServlet</servlet-class>
-
-    </servlet>
-
-    <servlet-mapping>
-
-        <servlet-name>MedicalHistoryServlet</servlet-name>
-
-        <url-pattern>/medical-history</url-pattern>
-
-    </servlet-mapping>
-
-
-
-    <servlet>
-
         <servlet-name>AIConversationServlet</servlet-name>
 
         <servlet-class>com.diabetes.monitoring.servlet.AIConversationServlet</servlet-class>
@@ -193,46 +213,49 @@
 
 
 
-    <!-- Submit Health Record Servlet -->
-
     <servlet>
-
-        <servlet-name>SubmitHealthRecordServlet</servlet-name>
-
-        <servlet-class>com.diabetes.monitoring.servlet.SubmitHealthRecordServlet</servlet-class>
-
-        <multipart-config>
-            <max-request-size>1048576</max-request-size>
-        </multipart-config>
-
+        <servlet-name>PatientDoctorServlet</servlet-name>
+        <servlet-class>com.diabetes.monitoring.servlet.PatientDoctorServlet</servlet-class>
     </servlet>
-
     <servlet-mapping>
-
-        <servlet-name>SubmitHealthRecordServlet</servlet-name>
-
-        <url-pattern>/submit-health-record</url-pattern>
-
+        <servlet-name>PatientDoctorServlet</servlet-name>
+        <url-pattern>/patient/api/doctors</url-pattern>
     </servlet-mapping>
 
-    <!-- Get AI Chat Servlet -->
     <servlet>
-        <servlet-name>GetAIChatServlet</servlet-name>
-        <servlet-class>com.diabetes.monitoring.servlet.GetAIChatServlet</servlet-class>
+        <servlet-name>PatientAvailabilityServlet</servlet-name>
+        <servlet-class>com.diabetes.monitoring.servlet.PatientAvailabilityServlet</servlet-class>
     </servlet>
     <servlet-mapping>
-        <servlet-name>GetAIChatServlet</servlet-name>
-        <url-pattern>/get-ai-chat</url-pattern>
+        <servlet-name>PatientAvailabilityServlet</servlet-name>
+        <url-pattern>/patient/api/availability</url-pattern>
     </servlet-mapping>
 
-    <!-- Get Diagnosis Servlet -->
     <servlet>
-        <servlet-name>GetDiagnosisServlet</servlet-name>
-        <servlet-class>com.diabetes.monitoring.servlet.GetDiagnosisServlet</servlet-class>
+        <servlet-name>PatientAppointmentServlet</servlet-name>
+        <servlet-class>com.diabetes.monitoring.servlet.PatientAppointmentServlet</servlet-class>
     </servlet>
     <servlet-mapping>
-        <servlet-name>GetDiagnosisServlet</servlet-name>
-        <url-pattern>/get-diagnosis</url-pattern>
+        <servlet-name>PatientAppointmentServlet</servlet-name>
+        <url-pattern>/patient/api/appointments</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>PatientInvoiceServlet</servlet-name>
+        <servlet-class>com.diabetes.monitoring.servlet.PatientInvoiceServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PatientInvoiceServlet</servlet-name>
+        <url-pattern>/patient/api/invoices</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>PatientVisitServlet</servlet-name>
+        <servlet-class>com.diabetes.monitoring.servlet.PatientVisitServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PatientVisitServlet</servlet-name>
+        <url-pattern>/patient/api/history</url-pattern>
     </servlet-mapping>
 
 </web-app>

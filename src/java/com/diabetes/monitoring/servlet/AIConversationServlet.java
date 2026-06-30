@@ -51,7 +51,7 @@ public class AIConversationServlet extends HttpServlet {
         List<Map<String, Object>> messages = new ArrayList<>();
 
         // Only return a conversation owned by the patient account in the session.
-        String sql = "SELECT c.conversation_id, c.patient_id, c.chat_history, c.created_at " +
+        String sql = "SELECT c.conversation_id, c.patient_id, c.chat_history, c.ai_summary, c.created_at " +
                 "FROM AI_Conversation c " +
                 "INNER JOIN Patient p ON c.patient_id = p.patient_id " +
                 "WHERE c.conversation_id = ? AND p.account_id = ?";
@@ -66,6 +66,7 @@ public class AIConversationServlet extends HttpServlet {
                 result.put("conversationId", rs.getInt("conversation_id"));
                 result.put("patientId", rs.getInt("patient_id"));
                 result.put("analysisTime", rs.getString("created_at"));
+                result.put("summary", rs.getString("ai_summary"));
 
                 // Parse the stored chat history into individual messages.
                 String conversationHistory = rs.getString("chat_history");
@@ -92,6 +93,7 @@ public class AIConversationServlet extends HttpServlet {
             json.append("{\"conversationId\":").append(result.get("conversationId")).append(",");
             json.append("\"patientId\":").append(result.get("patientId")).append(",");
             json.append("\"analysisTime\":\"").append(escJson((String)result.get("analysisTime"))).append("\",");
+            json.append("\"summary\":\"").append(escJson((String)result.get("summary"))).append("\",");
             json.append("\"messages\":[");
             
             List<Map<String, Object>> msgs = messages;

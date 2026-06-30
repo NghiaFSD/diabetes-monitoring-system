@@ -61,9 +61,9 @@
                                         <i class="bi bi-person-badge-fill"></i>
                                     </span>
                                     <select class="form-select border-start-0 ps-0 shadow-none text-secondary" id="role" name="role" required>
-                                        <option value="patient">Patient</option>
-                                        <option value="doctor">Doctor</option>
-                                        <option value="admin">Admin</option>
+                                        <option value="Patient">Patient</option>
+                                        <option value="Doctor">Doctor</option>
+                                        <option value="Admin">Admin</option>
                                     </select>
                                 </div>
                             </div>
