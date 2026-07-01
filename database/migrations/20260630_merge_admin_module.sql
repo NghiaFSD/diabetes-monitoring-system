@@ -22,7 +22,7 @@ SET online_quota =
         WHEN CEILING(max_patients * 0.6) >= max_patients THEN max_patients - 1
         ELSE CAST(CEILING(max_patients * 0.6) AS INT)
     END
-WHERE online_quota IS NULL;
+;
 ';
 
 IF COL_LENGTH('dbo.Appointment', 'booking_source') IS NULL
@@ -114,3 +114,4 @@ BEGIN
         CHECK ([status] IN ('Available', 'Full', 'Cancelled', 'Expired'));
     END;
 END;
+

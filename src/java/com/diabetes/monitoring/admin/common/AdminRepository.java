@@ -1354,7 +1354,10 @@ public class AdminRepository {
             return false;
         }
 
-        String sql = "UPDATE Doctor_Schedule SET doctor_id = ?, time_slot = ?, max_patients = ?, online_quota = ?, status = ? WHERE schedule_id = ?";
+        boolean hasOnlineQuota = hasColumn("Doctor_Schedule", "online_quota");
+        String sql = hasOnlineQuota
+                ? "UPDATE Doctor_Schedule SET doctor_id = ?, time_slot = ?, max_patients = ?, online_quota = ?, status = ? WHERE schedule_id = ?"
+                : "UPDATE Doctor_Schedule SET doctor_id = ?, time_slot = ?, max_patients = ?, status = ? WHERE schedule_id = ?";
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             Date workDate = getScheduleWorkDateById(connection, scheduleId);
             String validatedTimeSlot = normalizeTimeSlot(timeSlot);
@@ -1367,9 +1370,14 @@ public class AdminRepository {
             statement.setInt(1, doctorId);
             statement.setString(2, validatedTimeSlot);
             statement.setInt(3, maxPatients);
-            statement.setInt(4, resolvedOnlineQuota);
-            statement.setString(5, normalizedStatus);
-            statement.setInt(6, scheduleId);
+            if (hasOnlineQuota) {
+                statement.setInt(4, resolvedOnlineQuota);
+                statement.setString(5, normalizedStatus);
+                statement.setInt(6, scheduleId);
+            } else {
+                statement.setString(4, normalizedStatus);
+                statement.setInt(5, scheduleId);
+            }
             return statement.executeUpdate() > 0;
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "Failed to update doctor schedule id=" + scheduleId, e);
@@ -1803,7 +1811,10 @@ public class AdminRepository {
             return false;
         }
 
-        String sql = "INSERT INTO Doctor_Schedule (doctor_id, work_date, time_slot, max_patients, online_quota, status) VALUES (?, ?, ?, ?, ?, ?)";
+        boolean hasOnlineQuota = hasColumn("Doctor_Schedule", "online_quota");
+        String sql = hasOnlineQuota
+                ? "INSERT INTO Doctor_Schedule (doctor_id, work_date, time_slot, max_patients, online_quota, status) VALUES (?, ?, ?, ?, ?, ?)"
+                : "INSERT INTO Doctor_Schedule (doctor_id, work_date, time_slot, max_patients, status) VALUES (?, ?, ?, ?, ?)";
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             String validatedTimeSlot = normalizeTimeSlot(timeSlot);
             String validationError = validateScheduleConstraints(connection, doctorId, workDate, validatedTimeSlot, maxPatients, null);
@@ -1816,8 +1827,12 @@ public class AdminRepository {
             statement.setDate(2, workDate);
             statement.setString(3, validatedTimeSlot);
             statement.setInt(4, maxPatients);
-            statement.setInt(5, resolvedOnlineQuota);
-            statement.setString(6, normalizeScheduleStatus(status));
+            if (hasOnlineQuota) {
+                statement.setInt(5, resolvedOnlineQuota);
+                statement.setString(6, normalizeScheduleStatus(status));
+            } else {
+                statement.setString(5, normalizeScheduleStatus(status));
+            }
             return statement.executeUpdate() > 0;
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "Failed to create doctor schedule", e);
@@ -1880,9 +1895,10 @@ public class AdminRepository {
                 + " OR COALESCE(active_load.active_count, 0) < COALESCE(capacity_load.total_capacity, 0) * 0.90)";
         String duplicateSql = "SELECT COUNT(*) FROM Doctor_Schedule "
                 + "WHERE doctor_id = ? AND work_date = ? AND time_slot = ? AND status <> 'Cancelled'";
-        String insertSql = "INSERT INTO Doctor_Schedule "
-            + "(doctor_id, work_date, time_slot, max_patients, online_quota, status) "
-            + "VALUES (?, ?, ?, ?, ?, 'Available')";
+        boolean hasOnlineQuota = hasColumn("Doctor_Schedule", "online_quota");
+        String insertSql = hasOnlineQuota
+                ? "INSERT INTO Doctor_Schedule (doctor_id, work_date, time_slot, max_patients, online_quota, status) VALUES (?, ?, ?, ?, ?, 'Available')"
+                : "INSERT INTO Doctor_Schedule (doctor_id, work_date, time_slot, max_patients, status) VALUES (?, ?, ?, ?, 'Available')";
 
         try (Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
@@ -1946,7 +1962,9 @@ public class AdminRepository {
                         insert.setDate(2, workDate);
                         insert.setString(3, timeSlot);
                         insert.setInt(4, maxPatients);
-                        insert.setInt(5, getDefaultOnlineQuota(maxPatients));
+                        if (hasOnlineQuota) {
+                            insert.setInt(5, getDefaultOnlineQuota(maxPatients));
+                        }
                         if (insert.executeUpdate() != 1) {
                             throw new SQLException("Could not insert Gemini schedule");
                         }
@@ -2132,8 +2150,10 @@ public class AdminRepository {
                 + "CASE WHEN COALESCE(capacity_load.total_capacity, 0) = 0 THEN 0 "
                 + "     ELSE CAST(COALESCE(active_load.active_count, 0) AS FLOAT) / capacity_load.total_capacity END ASC, "
                 + "COALESCE(schedule_load.schedule_count, 0) ASC, d.full_name ASC";
-        String insertSql = "INSERT INTO Doctor_Schedule (doctor_id, work_date, time_slot, max_patients, online_quota, status) "
-            + "VALUES (?, ?, ?, ?, ?, 'Available')";
+        boolean hasOnlineQuota = hasColumn("Doctor_Schedule", "online_quota");
+        String insertSql = hasOnlineQuota
+                ? "INSERT INTO Doctor_Schedule (doctor_id, work_date, time_slot, max_patients, online_quota, status) VALUES (?, ?, ?, ?, ?, 'Available')"
+                : "INSERT INTO Doctor_Schedule (doctor_id, work_date, time_slot, max_patients, status) VALUES (?, ?, ?, ?, 'Available')";
 
         try (Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
@@ -2187,7 +2207,9 @@ public class AdminRepository {
                             insert.setDate(2, sqlDate);
                             insert.setString(3, timeSlot);
                             insert.setInt(4, maxPatients);
+                            if (hasOnlineQuota) {
                             insert.setInt(5, getDefaultOnlineQuota(maxPatients));
+                        }
                             if (insert.executeUpdate() > 0) {
                                 int scheduleId = 0;
                                 try (ResultSet keys = insert.getGeneratedKeys()) {
@@ -2334,7 +2356,10 @@ public class AdminRepository {
             return false;
         }
 
-        String sql = "UPDATE Doctor_Schedule SET work_date = ?, time_slot = ?, max_patients = ?, online_quota = ?, status = ? WHERE schedule_id = ?";
+        boolean hasOnlineQuota = hasColumn("Doctor_Schedule", "online_quota");
+        String sql = hasOnlineQuota
+                ? "UPDATE Doctor_Schedule SET work_date = ?, time_slot = ?, max_patients = ?, online_quota = ?, status = ? WHERE schedule_id = ?"
+                : "UPDATE Doctor_Schedule SET work_date = ?, time_slot = ?, max_patients = ?, status = ? WHERE schedule_id = ?";
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
             Integer doctorId = getDoctorIdByScheduleId(connection, scheduleId);
             if (doctorId == null) {
@@ -2352,9 +2377,14 @@ public class AdminRepository {
             statement.setDate(1, workDate);
             statement.setString(2, validatedTimeSlot);
             statement.setInt(3, maxPatients);
-            statement.setInt(4, getDefaultOnlineQuota(maxPatients));
-            statement.setString(5, normalizeScheduleStatus(status));
-            statement.setInt(6, scheduleId);
+            if (hasOnlineQuota) {
+                statement.setInt(4, getDefaultOnlineQuota(maxPatients));
+                statement.setString(5, normalizeScheduleStatus(status));
+                statement.setInt(6, scheduleId);
+            } else {
+                statement.setString(4, normalizeScheduleStatus(status));
+                statement.setInt(5, scheduleId);
+            }
             return statement.executeUpdate() > 0;
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "Failed to update doctor schedule", e);
@@ -3157,14 +3187,28 @@ public class AdminRepository {
     private boolean hasColumn(String tableName, String columnName) {
         String sql = "SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = ? AND COLUMN_NAME = ?";
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, tableName);
-            statement.setString(2, columnName);
-            try (ResultSet rs = statement.executeQuery()) {
-                return rs.next();
-            }
+            return hasColumn(statement, tableName, columnName);
         } catch (SQLException e) {
             LOGGER.log(Level.WARNING, "Failed to check column existence", e);
             return false;
+        }
+    }
+
+    private boolean hasColumn(Connection connection, String tableName, String columnName) {
+        String sql = "SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = ? AND COLUMN_NAME = ?";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            return hasColumn(statement, tableName, columnName);
+        } catch (SQLException e) {
+            LOGGER.log(Level.WARNING, "Failed to check column existence", e);
+            return false;
+        }
+    }
+
+    private boolean hasColumn(PreparedStatement statement, String tableName, String columnName) throws SQLException {
+        statement.setString(1, tableName);
+        statement.setString(2, columnName);
+        try (ResultSet rs = statement.executeQuery()) {
+            return rs.next();
         }
     }
 
@@ -3596,6 +3640,11 @@ public class AdminRepository {
         }
     }
 }
+
+
+
+
+
 
 
 
